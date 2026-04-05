@@ -1,0 +1,20 @@
+# Virtual Environment
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch/ML Models (Unless you specifically want them tracked)
+# Uncomment the line below if your model files exceed 100MB or if you use Git LFS
+# *.pth
+# *.pkl
+
+# Jupyter Notebook Cache
+.ipynb_checkpoints/
+
+# System Files
+.DS_Store
+Thumbs.db

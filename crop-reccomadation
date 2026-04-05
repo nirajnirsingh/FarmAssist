@@ -1,0 +1,39 @@
+# crop_recommendation.py
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from flask import Flask, request, jsonify
+
+# Load dataset
+df = pd.read_csv("Crop_recommendation.csv")
+
+X = df.drop("label", axis=1)
+y = df["label"]
+
+# Train model
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = RandomForestClassifier()
+model.fit(X_train, y_train)
+
+# Flask app
+app = Flask(__name__)
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    data = request.json
+
+    input_data = [[
+        data["N"], data["P"], data["K"],
+        data["temperature"], data["humidity"],
+        data["ph"], data["rainfall"]
+    ]]
+
+    result = model.predict(input_data)
+
+    return jsonify({"crop": result[0]})
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

@@ -1,0 +1,116 @@
+{% extends 'layout.html' %} {% block body %}
+
+<style>
+  .fert-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .fert-card {
+    background: linear-gradient(135deg, #3a1f00, #7c4a00);
+    color: white;
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    max-width: 640px;
+    width: 100%;
+  }
+  .fert-card h4 {
+    color: #ffd88a;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  .recommendation-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #ffe8bb;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Dosage Calculator Card */
+  .dosage-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+  }
+  .dosage-card h5 {
+    color: #ffd88a;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+  .dosage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+  }
+  .dosage-row:last-child { border-bottom: none; }
+  .dosage-row .dlabel { color: #dda96a; }
+  .dosage-row .dvalue { font-weight: 700; color: white; font-size: 1rem; }
+  .note-text {
+    font-size: 0.72rem;
+    color: #c8a876;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+  .back-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.6rem 2rem;
+    background: #ffd88a;
+    color: #3a1f00;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: #ffe8bb; color: #3a1f00; text-decoration: none; }
+</style>
+
+<div class="fert-wrapper">
+  <div class="fert-card">
+    <h4>🌿 Fertilizer Recommendation</h4>
+    <div class="recommendation-text">{{ recommendation }}</div>
+
+    {% if dosage %}
+    <div class="dosage-card">
+      <h5>📐 Fertilizer Dosage Calculator</h5>
+      <div class="dosage-row">
+        <span class="dlabel">🌾 Farm Size</span>
+        <span class="dvalue">{{ dosage.farm_size }} Acres</span>
+      </div>
+      <div class="dosage-row">
+        <span class="dlabel">🧪 Nutrient to Fix</span>
+        <span class="dvalue">{{ dosage.nutrient }} ({{ dosage.direction }})</span>
+      </div>
+      <div class="dosage-row">
+        <span class="dlabel">💊 Recommended Fertilizer</span>
+        <span class="dvalue">{{ dosage.fertilizer_name }}</span>
+      </div>
+      <div class="dosage-row">
+        <span class="dlabel">⚖️ Total Quantity Needed</span>
+        <span class="dvalue" style="color:#ffd88a; font-size:1.2rem;">{{ dosage.quantity_kg }} kg</span>
+      </div>
+      <div class="dosage-row">
+        <span class="dlabel">📋 Application Rate</span>
+        <span class="dvalue">{{ dosage.rate_per_acre }} kg / acre</span>
+      </div>
+      <p class="note-text">⚠️ These are estimated values. Always consult a local agronomist for precise dosage recommendations.</p>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('fertilizer_recommendation') }}" class="back-btn">← Try Another</a>
+  </div>
+</div>
+
+{% endblock %}

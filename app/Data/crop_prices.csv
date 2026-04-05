@@ -1,0 +1,23 @@
+crop,min_price,max_price,unit,best_season,profit_margin
+rice,1800,2500,Quintal,Kharif (Jun-Nov),Medium
+maize,1700,2200,Quintal,Kharif (Jun-Sep),Medium
+chickpea,4500,5500,Quintal,Rabi (Oct-Mar),High
+kidneybeans,6000,8000,Quintal,Kharif (Jun-Oct),High
+pigeonpeas,5800,6800,Quintal,Kharif (Jun-Oct),High
+mothbeans,4200,5500,Quintal,Kharif (Jun-Oct),Medium
+mungbean,6500,8000,Quintal,Kharif (Jun-Sep),High
+blackgram,4500,5800,Quintal,Kharif (Jun-Oct),Medium
+lentil,5000,6500,Quintal,Rabi (Oct-Feb),High
+pomegranate,8000,15000,Quintal,Year-round,High
+banana,1200,2500,Quintal,Year-round,Medium
+mango,3000,8000,Quintal,Summer (Mar-Jun),High
+grapes,4000,10000,Quintal,Spring (Jan-Mar),High
+watermelon,800,1500,Quintal,Summer (Mar-Jun),Medium
+muskmelon,1000,2000,Quintal,Summer (Apr-Jun),Medium
+apple,4000,12000,Quintal,Autumn (Aug-Nov),High
+orange,2500,5000,Quintal,Winter (Nov-Jan),Medium
+papaya,1000,2500,Quintal,Year-round,Medium
+coconut,20,45,Piece,Year-round,Medium
+cotton,5500,6500,Quintal,Kharif (Jun-Oct),Medium
+jute,3500,4800,Quintal,Kharif (Apr-Jul),Low
+coffee,15000,22000,Quintal,Rabi (Oct-Feb),High

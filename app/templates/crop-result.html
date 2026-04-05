@@ -1,0 +1,106 @@
+{% extends 'layout.html' %} {% block body %}
+
+<style>
+  .result-wrapper {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .result-card {
+    background: linear-gradient(135deg, #1a472a, #2d6a4f);
+    color: white;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    max-width: 600px;
+    width: 100%;
+  }
+  .result-card .crop-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: capitalize;
+    color: #b7e4c7;
+    margin: 0.5rem 0;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.8rem;
+    text-align: left;
+  }
+  .price-card h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #b7e4c7;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .label { color: #adb5bd; }
+  .price-row .value { font-weight: 700; color: white; }
+  .badge-profit {
+    padding: 3px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-High   { background: #40916c; color: white; }
+  .badge-Medium { background: #e9c46a; color: #333; }
+  .badge-Low    { background: #e76f51; color: white; }
+  .back-btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.6rem 2rem;
+    background: #b7e4c7;
+    color: #1a472a;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: #d8f3dc; color: #1a472a; text-decoration: none; }
+</style>
+
+<div class="result-wrapper">
+  <div class="result-card">
+    <p style="font-size:1rem; color:#adb5bd; margin-bottom:0;" data-key="result-you-should-grow">You should grow</p>
+    <div class="crop-name">{{ prediction }}</div>
+    <p style="font-size:0.9rem; color:#adb5bd;" data-key="result-in-your-farm">in your farm!</p>
+
+    {% if price_info %}
+    <div class="price-card">
+      <h5 data-key="price-card-title">📊 Market Price Estimate</h5>
+      <div class="price-row">
+        <span class="label" data-key="price-range">💰 Price Range</span>
+        <span class="value">₹{{ price_info.min_price }} – ₹{{ price_info.max_price }} / {{ price_info.unit }}</span>
+      </div>
+      <div class="price-row">
+        <span class="label" data-key="best-season">🌾 Best Selling Season</span>
+        <span class="value">{{ price_info.best_season }}</span>
+      </div>
+      <div class="price-row">
+        <span class="label" data-key="profit-margin">📈 Profit Margin</span>
+        <span class="badge-profit badge-{{ price_info.profit_margin }}">{{ price_info.profit_margin }}</span>
+      </div>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('crop_recommend') }}" class="back-btn">← Try Another</a>
+  </div>
+</div>
+
+{% endblock %}
